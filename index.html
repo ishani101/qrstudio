@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Studio · QR Code Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20v1M20 14v1"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2 1.5a11 11 0 0 0 5.5 5.5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M4 19h16"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4M12 8v4.5l3 2"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="logo"><span class="logo-mark"><svg class="i"><use href="#i-qr"/></svg></span>QR<b>Studio</b></div>
+    <span class="tag">Free · works offline · no sign-up</span>
+  </header>
+
+  <main class="layout">
+    <!-- ================= LEFT: content + style ================= -->
+    <section class="panel">
+      <h1>Make a QR code <span>in seconds.</span></h1>
+
+      <div class="types" role="tablist" aria-label="QR content type">
+        <button class="type on" data-type="url" role="tab"><svg class="i"><use href="#i-link"/></svg>URL</button>
+        <button class="type" data-type="text" role="tab"><svg class="i"><use href="#i-text"/></svg>Text</button>
+        <button class="type" data-type="wifi" role="tab"><svg class="i"><use href="#i-wifi"/></svg>Wi-Fi</button>
+        <button class="type" data-type="email" role="tab"><svg class="i"><use href="#i-mail"/></svg>Email</button>
+        <button class="type" data-type="phone" role="tab"><svg class="i"><use href="#i-phone"/></svg>Phone</button>
+      </div>
+
+      <form id="contentForm" autocomplete="off">
+        <div class="form-part" data-for="url">
+          <label class="field">Website URL<input name="url" placeholder="https://your-website.com" value="https://github.com" /></label>
+        </div>
+        <div class="form-part" data-for="text" hidden>
+          <label class="field">Text<textarea name="text" rows="4" maxlength="1200" placeholder="Type anything…"></textarea></label>
+          <p class="count"><span id="textCount">0</span> / 1200</p>
+        </div>
+        <div class="form-part" data-for="wifi" hidden>
+          <label class="field">Network name (SSID)<input name="ssid" placeholder="My Home Wi-Fi" /></label>
+          <div class="row2">
+            <label class="field">Password<input name="wpass" placeholder="Wi-Fi password" /></label>
+            <label class="field">Security
+              <select name="enc"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">None</option></select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="hidden" /> Hidden network</label>
+        </div>
+        <div class="form-part" data-for="email" hidden>
+          <label class="field">Email address<input name="email" type="email" placeholder="hello@example.com" /></label>
+          <label class="field">Subject<input name="subject" placeholder="Hi there" /></label>
+          <label class="field">Message<textarea name="body" rows="2" placeholder="Optional"></textarea></label>
+        </div>
+        <div class="form-part" data-for="phone" hidden>
+          <label class="field">Phone number<input name="phone" type="tel" placeholder="+91 98765 43210" /></label>
+        </div>
+      </form>
+
+      <h2>Style</h2>
+      <div class="style-grid">
+        <div class="style-item">
+          <span>Dots</span>
+          <div class="seg" id="shapeSeg">
+            <button class="on" data-v="square" title="Square"><i class="sh sq"></i></button>
+            <button data-v="rounded" title="Rounded"><i class="sh rd"></i></button>
+            <button data-v="dots" title="Dots"><i class="sh dt"></i></button>
+          </div>
+        </div>
+        <div class="style-item">
+          <span>Colours</span>
+          <div class="colors">
+            <label class="color" title="QR colour"><input type="color" id="fg" value="#111111" /><i></i></label>
+            <label class="color" title="Background"><input type="color" id="bg" value="#ffffff" /><i></i></label>
+            <div class="swatches" id="swatches">
+              <button data-fg="#111111" data-bg="#ffffff" style="--a:#111;--b:#fff" title="Classic"></button>
+              <button data-fg="#2f5bff" data-bg="#eef2ff" style="--a:#2f5bff;--b:#eef2ff" title="Cobalt"></button>
+              <button data-fg="#0f766e" data-bg="#ecfdf5" style="--a:#0f766e;--b:#ecfdf5" title="Teal"></button>
+              <button data-fg="#c2410c" data-bg="#fff7ed" style="--a:#c2410c;--b:#fff7ed" title="Sunset"></button>
+              <button data-fg="#6d28d9" data-bg="#faf5ff" style="--a:#6d28d9;--b:#faf5ff" title="Grape"></button>
+            </div>
+          </div>
+        </div>
+        <div class="style-item">
+          <span>Error correction</span>
+          <div class="seg txt" id="ecSeg">
+            <button data-v="L" title="7% damage">L</button>
+            <button class="on" data-v="M" title="15% damage">M</button>
+            <button data-v="Q" title="25% damage">Q</button>
+            <button data-v="H" title="30% damage">H</button>
+          </div>
+        </div>
+        <div class="style-item">
+          <span>Download size <b id="sizeLabel">1024 px</b></span>
+          <input type="range" id="size" min="256" max="2048" step="128" value="1024" />
+        </div>
+        <div class="style-item wide">
+          <span>Logo in the centre (optional)</span>
+          <div class="logo-row">
+            <label class="upload"><svg class="i"><use href="#i-image"/></svg> Choose image<input type="file" id="logoFile" accept="image/*" hidden /></label>
+            <span class="logo-name" id="logoName">No logo</span>
+            <button class="mini" id="logoClear" hidden><svg class="i"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RIGHT: preview ================= -->
+    <section class="preview-col">
+      <div class="preview-card" id="previewCard">
+        <div class="frame" id="frame">
+          <canvas id="qr" width="1024" height="1024" aria-label="QR code preview"></canvas>
+          <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+          <div class="scanline" aria-hidden="true"></div>
+        </div>
+        <p class="caption" id="caption">https://github.com</p>
+        <p class="meta" id="meta"></p>
+        <p class="warn" id="warn" hidden></p>
+        <div class="actions">
+          <button class="btn primary" id="dlPng"><svg class="i"><use href="#i-download"/></svg> PNG</button>
+          <button class="btn" id="dlSvg"><svg class="i"><use href="#i-download"/></svg> SVG</button>
+          <button class="btn icon" id="copyImg" title="Copy image" aria-label="Copy image"><svg class="i"><use href="#i-copy"/></svg></button>
+        </div>
+      </div>
+
+      <div class="recent">
+        <h3><svg class="i"><use href="#i-history"/></svg> Recent</h3>
+        <ul id="recent"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">QR codes are made right here in your browser. "QR Code" is a registered trademark of DENSO WAVE.</footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
